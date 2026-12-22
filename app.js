@@ -161,18 +161,33 @@
   }
 
   function initSnow() {
-    if (reducedMotion) return;
+    if (reducedMotion) return null;
 
     const canvas = byId("snowCanvas");
-    if (!canvas) return;
+    if (!canvas) return null;
     const context = canvas.getContext("2d");
-    if (!context) return;
+    if (!context) return null;
 
     let width = 0;
     let height = 0;
     let pixelRatio = 1;
-    let flakes = [];
+    let baseFlakes = [];
+    let burstFlakes = [];
     let animationFrame = 0;
+    let gustUntil = 0;
+    let burstTimer = 0;
+
+    function makeBaseFlake() {
+      return {
+        x: Math.random() * width,
+        y: Math.random() * height,
+        radius: .7 + Math.random() * 2,
+        speed: .35 + Math.random() * .9,
+        drift: -.28 + Math.random() * .56,
+        alpha: .22 + Math.random() * .56,
+        phase: Math.random() * Math.PI * 2
+      };
+    }
 
     function resize() {
       width = window.innerWidth;
@@ -183,26 +198,42 @@
       context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
 
       const count = Math.min(95, Math.max(28, Math.floor(width / 5)));
-      flakes = Array.from({ length: count }, () => ({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        radius: .7 + Math.random() * 2,
-        speed: .35 + Math.random() * .9,
-        drift: -.28 + Math.random() * .56,
-        alpha: .22 + Math.random() * .56
-      }));
+      baseFlakes = Array.from({ length: count }, makeBaseFlake);
+      burstFlakes = [];
+    }
+
+    // 摇一摇（或点击按钮）时触发：从顶部洒下一大团更密更快的雪，并让底雪短暂加速。
+    function spawnBurst() {
+      const count = Math.min(150, Math.max(80, Math.floor(width / 2.8)));
+      for (let i = 0; i < count; i += 1) {
+        burstFlakes.push({
+          x: Math.random() * width,
+          y: -12 - Math.random() * height * .38,
+          radius: 1.1 + Math.random() * 2.6,
+          speed: 2.3 + Math.random() * 3.6,
+          drift: -.9 + Math.random() * 1.8,
+          alpha: .45 + Math.random() * .5,
+          phase: Math.random() * Math.PI * 2
+        });
+      }
+      gustUntil = performance.now() + 1900;
+      canvas.classList.add("is-bursting");
+      window.clearTimeout(burstTimer);
+      burstTimer = window.setTimeout(() => canvas.classList.remove("is-bursting"), 2300);
     }
 
     function draw() {
+      const gusting = performance.now() < gustUntil;
       context.clearRect(0, 0, width, height);
-      for (const flake of flakes) {
+
+      for (const flake of baseFlakes) {
         context.beginPath();
         context.fillStyle = `rgba(255, 246, 220, ${flake.alpha})`;
         context.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
         context.fill();
 
-        flake.y += flake.speed;
-        flake.x += flake.drift + Math.sin(flake.y * .008) * .12;
+        flake.y += flake.speed * (gusting ? 1.9 : 1);
+        flake.x += flake.drift + (gusting ? .35 : 0) + Math.sin(flake.y * .008 + flake.phase) * .12;
 
         if (flake.y > height + 6) {
           flake.y = -8;
@@ -211,6 +242,21 @@
         if (flake.x < -8) flake.x = width + 8;
         if (flake.x > width + 8) flake.x = -8;
       }
+
+      for (let i = burstFlakes.length - 1; i >= 0; i -= 1) {
+        const flake = burstFlakes[i];
+        context.beginPath();
+        context.fillStyle = `rgba(255, 248, 228, ${flake.alpha})`;
+        context.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+        context.fill();
+
+        flake.y += flake.speed;
+        flake.x += flake.drift + Math.sin(flake.y * .012 + flake.phase) * 1.1;
+        flake.alpha *= .997;
+
+        if (flake.y > height + 14 || flake.alpha < .05) burstFlakes.splice(i, 1);
+      }
+
       animationFrame = window.requestAnimationFrame(draw);
     }
 
@@ -221,12 +267,93 @@
       resize();
       draw();
     }, { passive: true });
+
+    return { spawnBurst };
+  }
+
+  // 摇晃手机触发雪花特效；没有运动传感器或未授权时，仍可点击按钮手动触发。
+  function initSnowShake(snow) {
+    const button = byId("snowButton");
+    const buttonText = byId("snowButtonText");
+    const toast = byId("snowToast");
+    if (!button || !snow) {
+      if (button) button.hidden = true;
+      return;
+    }
+
+    const motionSupported = typeof window.DeviceMotionEvent !== "undefined";
+    const needsPermission = motionSupported &&
+      typeof window.DeviceMotionEvent.requestPermission === "function";
+
+    if (buttonText) {
+      buttonText.textContent = motionSupported ? "摇一摇手机 · 下雪" : "点我 · 下一场雪";
+    }
+
+    let toastTimer = 0;
+    let motionBound = false;
+    let lastTriggerAt = 0;
+    let shakeHits = [];
+
+    function showToast(message) {
+      if (!toast) return;
+      toast.textContent = message;
+      toast.classList.add("is-visible");
+      window.clearTimeout(toastTimer);
+      toastTimer = window.setTimeout(() => toast.classList.remove("is-visible"), 1900);
+    }
+
+    function triggerSnow(message) {
+      snow.spawnBurst();
+      showToast(message);
+    }
+
+    function handleMotion(event) {
+      const gravity = event.accelerationIncludingGravity;
+      if (!gravity) return;
+      const x = Number(gravity.x) || 0;
+      const y = Number(gravity.y) || 0;
+      const z = Number(gravity.z) || 0;
+      const magnitude = Math.sqrt(x * x + y * y + z * z);
+      if (magnitude === 0) return;
+
+      const now = performance.now();
+      if (Math.abs(magnitude - 9.81) > 5.5) {
+        shakeHits.push(now);
+        shakeHits = shakeHits.filter((time) => now - time < 400);
+        if (shakeHits.length >= 3 && now - lastTriggerAt > 1600) {
+          lastTriggerAt = now;
+          shakeHits = [];
+          triggerSnow("❄ 摇一摇，下雪啦");
+        }
+      }
+    }
+
+    function bindMotion() {
+      if (motionBound) return;
+      motionBound = true;
+      window.addEventListener("devicemotion", handleMotion, { passive: true });
+    }
+
+    if (motionSupported && !needsPermission) bindMotion();
+
+    button.addEventListener("click", async () => {
+      if (needsPermission && !motionBound) {
+        try {
+          const result = await window.DeviceMotionEvent.requestPermission();
+          if (result === "granted") bindMotion();
+        } catch (_) {
+          // 用户拒绝或浏览器不支持时忽略，仍然提供点击下雪。
+        }
+      }
+      triggerSnow("❄ 下雪啦");
+    });
   }
 
   function init() {
     renderGreeting();
     replayLights();
-    initSnow();
+    const snow = initSnow();
+    initSnowShake(snow);
 
     byId("replayButton").addEventListener("click", replayLights);
     toggleButton.addEventListener("click", () => {
