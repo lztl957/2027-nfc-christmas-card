@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#071b16">
+  <meta name="description" content="轻触开启 2027 圣诞与新年祝福。A little wish for a bright year.">
+  <title>2027 · Merry Christmas & Happy New Year</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./config.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <canvas id="snowCanvas" class="snow-canvas" aria-hidden="true"></canvas>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+
+  <div class="page-shell">
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="2027 双旦纪念卡首页">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>
+          <strong>HOLIDAY GREETINGS</strong>
+          <small>NFC EDITION · 2027</small>
+        </span>
+      </a>
+      <span class="edition-pill"><span class="status-dot"></span> 双旦共庆</span>
+    </header>
+
+    <main>
+      <section class="hero-card" aria-labelledby="mainTitle">
+        <div class="hero-topline">
+          <span>DECEMBER 2026 — JANUARY 2027</span>
+          <span class="topline-stars" aria-hidden="true">✧　✦　✧</span>
+        </div>
+
+        <div class="hero-heading">
+          <p class="eyebrow">A LITTLE MAGIC, A LOT OF WISHES</p>
+          <h1 id="mainTitle">Merry Christmas</h1>
+          <p class="ampersand">&amp; Happy New Year</p>
+          <div class="year-lockup">
+            <span class="year-line"></span>
+            <strong id="yearText">2027</strong>
+            <span class="year-line"></span>
+          </div>
+          <p class="chinese-title" id="chineseTitle">双旦共庆 · 温暖相伴</p>
+        </div>
+
+        <div class="tree-stage">
+          <div class="tree-halo" aria-hidden="true"></div>
+          <svg id="christmasTree" class="christmas-tree" viewBox="0 0 440 520" role="img" aria-labelledby="treeTitle treeDesc">
+            <title id="treeTitle">2027 金色灯光圣诞树</title>
+            <desc id="treeDesc">一棵深绿色圣诞树，装饰金色星星、彩灯和金色彩带。</desc>
+            <defs>
+              <linearGradient id="treeFill" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#1b6948"/>
+                <stop offset=".55" stop-color="#0d4b35"/>
+                <stop offset="1" stop-color="#073324"/>
+              </linearGradient>
+              <linearGradient id="goldFill" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#fff0a9"/>
+                <stop offset=".45" stop-color="#f6cc63"/>
+                <stop offset="1" stop-color="#bd8128"/>
+              </linearGradient>
+              <filter id="softGlow" x="-100%" y="-100%" width="300%" height="300%">
+                <feGaussianBlur stdDeviation="5" result="blur"/>
+                <feMerge>
+                  <feMergeNode in="blur"/>
+                  <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+              </filter>
+              <filter id="starGlow" x="-100%" y="-100%" width="300%" height="300%">
+                <feGaussianBlur stdDeviation="7" result="blur"/>
+                <feMerge>
+                  <feMergeNode in="blur"/>
+                  <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+              </filter>
+            </defs>
+
+            <!-- Tree trunk -->
+            <path d="M194 423 C198 396 201 377 205 353 L237 353 C240 382 244 402 250 423 Z" fill="#80552b" stroke="#e2b65a" stroke-width="3"/>
+            <path d="M213 386 L230 386 M208 405 L238 405" stroke="#bd8b45" stroke-width="3" stroke-linecap="round" opacity=".65"/>
+
+            <!-- Main evergreen silhouette -->
+            <path d="M220 77
+              C207 99 194 119 174 139
+              C185 146 199 148 211 144
+              C190 165 169 183 139 201
+              C159 210 180 210 199 204
+              C174 228 147 247 111 265
+              C143 276 173 271 201 260
+              C170 291 137 312 88 337
+              C130 350 172 340 207 325
+              C176 361 142 386 91 411
+              C136 426 180 413 218 396
+              C258 415 303 426 349 409
+              C300 384 265 358 235 326
+              C272 342 315 350 354 337
+              C307 311 274 289 240 260
+              C271 273 300 276 331 265
+              C296 247 267 228 242 204
+              C262 211 283 210 302 201
+              C272 183 249 164 229 144
+              C244 148 258 146 269 139
+              C247 119 233 98 220 77 Z"
+              fill="url(#treeFill)" stroke="#b8d2a7" stroke-width="2.2" stroke-linejoin="round"/>
+
+            <!-- Branch strokes -->
+            <g fill="none" stroke="#75a77a" stroke-width="3.4" stroke-linecap="round" opacity=".65">
+              <path d="M219 112 C209 135 194 150 174 164"/>
+              <path d="M220 116 C232 139 249 153 267 164"/>
+              <path d="M211 166 C193 188 172 202 145 218"/>
+              <path d="M229 166 C249 190 271 203 296 218"/>
+              <path d="M198 224 C173 251 146 267 115 281"/>
+              <path d="M241 224 C269 250 295 266 326 281"/>
+              <path d="M191 288 C161 318 129 338 94 352"/>
+              <path d="M249 288 C281 315 313 338 350 352"/>
+              <path d="M180 354 C151 378 125 394 97 407"/>
+              <path d="M260 354 C290 379 320 397 346 407"/>
+            </g>
+
+            <!-- Garland -->
+            <g class="garland-lines" fill="none" stroke="url(#goldFill)" stroke-width="7" stroke-linecap="round">
+              <path d="M151 187 C177 215 263 222 293 188"/>
+              <path d="M111 274 C158 320 285 324 330 273"/>
+              <path d="M88 352 C151 410 291 412 351 352"/>
+            </g>
+            <g fill="none" stroke="#fff0b8" stroke-width="1.8" opacity=".8">
+              <path d="M151 183 C177 211 263 218 293 184"/>
+              <path d="M111 270 C158 316 285 320 330 269"/>
+              <path d="M88 348 C151 406 291 408 351 348"/>
+            </g>
+
+            <!-- Top star -->
+            <path class="tree-star" d="M220 18 L231 48 L263 49 L238 68 L247 99 L220 81 L193 99 L202 68 L177 49 L209 48 Z"
+              fill="url(#goldFill)" stroke="#fff0b8" stroke-width="2.2" stroke-linejoin="round" filter="url(#starGlow)"/>
+            <path d="M220 30 L226 51 L248 52 L231 65 L237 86 L220 73 L203 86 L209 65 L192 52 L214 51 Z"
+              fill="#fff0b8" opacity=".38"/>
+
+            <!-- Ornaments -->
+            <g class="ornaments">
+              <g class="ornament ornament-a"><circle cx="170" cy="190" r="10" fill="#e8b64e" stroke="#fff0b8" stroke-width="2"/><circle cx="167" cy="187" r="3" fill="#fff7d9"/></g>
+              <g class="ornament ornament-b"><circle cx="273" cy="198" r="11" fill="#c98e35" stroke="#ffe7a1" stroke-width="2"/><circle cx="270" cy="195" r="3" fill="#fff7d9"/></g>
+              <g class="ornament ornament-c"><circle cx="126" cy="285" r="10" fill="#f2cc67" stroke="#fff0b8" stroke-width="2"/><circle cx="123" cy="282" r="3" fill="#fff7d9"/></g>
+              <g class="ornament ornament-d"><circle cx="310" cy="286" r="10" fill="#c98e35" stroke="#ffe7a1" stroke-width="2"/><circle cx="307" cy="283" r="3" fill="#fff7d9"/></g>
+              <g class="ornament ornament-e"><circle cx="167" cy="350" r="11" fill="#c98e35" stroke="#ffe7a1" stroke-width="2"/><circle cx="164" cy="347" r="3" fill="#fff7d9"/></g>
+              <g class="ornament ornament-f"><circle cx="276" cy="357" r="11" fill="#f2cc67" stroke="#fff0b8" stroke-width="2"/><circle cx="273" cy="354" r="3" fill="#fff7d9"/></g>
+            </g>
+
+            <!-- Small light bulbs along garlands -->
+            <g class="bulbs" filter="url(#softGlow)">
+              <circle class="bulb bulb-1" cx="181" cy="207" r="5.5" fill="#f8d36f"/>
+              <circle class="bulb bulb-2" cx="219" cy="218" r="5.5" fill="#fff0ad"/>
+              <circle class="bulb bulb-3" cx="260" cy="207" r="5.5" fill="#f8d36f"/>
+              <circle class="bulb bulb-4" cx="150" cy="303" r="5.5" fill="#fff0ad"/>
+              <circle class="bulb bulb-5" cx="205" cy="322" r="5.5" fill="#f8d36f"/>
+              <circle class="bulb bulb-6" cx="267" cy="315" r="5.5" fill="#fff0ad"/>
+              <circle class="bulb bulb-7" cx="126" cy="374" r="5.5" fill="#f8d36f"/>
+              <circle class="bulb bulb-8" cx="191" cy="405" r="5.5" fill="#fff0ad"/>
+              <circle class="bulb bulb-9" cx="250" cy="405" r="5.5" fill="#f8d36f"/>
+              <circle class="bulb bulb-10" cx="321" cy="374" r="5.5" fill="#fff0ad"/>
+            </g>
+
+            <!-- Snow at the foot of the tree -->
+            <path d="M74 425 C107 412 133 426 160 420 C186 412 203 425 220 422 C247 416 271 414 295 423 C320 430 341 414 366 426"
+              fill="none" stroke="#f8f2dc" stroke-width="10" stroke-linecap="round"/>
+            <path d="M93 432 C136 439 166 429 204 436 C245 444 293 432 344 437"
+              fill="none" stroke="#d9e6d7" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+
+            <!-- Gifts -->
+            <g class="gifts" stroke="#f7d47b" stroke-width="2.5" stroke-linejoin="round">
+              <g transform="translate(105 420)">
+                <rect x="0" y="8" width="48" height="31" rx="4" fill="#a84d38"/>
+                <path d="M22 8 V39 M0 19 H48" stroke="#f7d47b" stroke-width="4"/>
+                <path d="M24 8 C6 -5 5 -13 15 -14 C25 -15 26 -3 24 8 C28 -4 40 -16 46 -8 C52 0 39 8 24 8" fill="none"/>
+              </g>
+              <g transform="translate(286 423) scale(.88)">
+                <rect x="0" y="8" width="48" height="31" rx="4" fill="#d2a348"/>
+                <path d="M22 8 V39 M0 19 H48" stroke="#fff0b8" stroke-width="4"/>
+                <path d="M24 8 C6 -5 5 -13 15 -14 C25 -15 26 -3 24 8 C28 -4 40 -16 46 -8 C52 0 39 8 24 8" fill="none"/>
+              </g>
+            </g>
+          </svg>
+          <div class="tree-caption">
+            <span class="caption-rule"></span>
+            <span>MAKE A WISH · SHARE THE JOY</span>
+            <span class="caption-rule"></span>
+          </div>
+        </div>
+
+        <div class="hero-footer">
+          <span class="footer-sparkle">✧</span>
+          <span>May your season shine a little brighter.</span>
+          <span class="footer-sparkle">✧</span>
+        </div>
+      </section>
+
+      <section class="greeting-card" aria-labelledby="greetingHeading">
+        <div class="greeting-card-top">
+          <span class="mini-label">A MESSAGE FOR YOU</span>
+          <span class="gold-stamp" aria-hidden="true">2027</span>
+        </div>
+        <p class="recipient-line" id="recipientLine">致：亲爱的朋友</p>
+        <h2 id="greetingHeading">愿美好如约而至</h2>
+        <p class="message-text" id="messageText">愿你在新的一年里，心有暖阳，所行皆坦途。愿每一个平凡的日子，都有值得期待的小惊喜。</p>
+        <div class="message-signature">
+          <span class="signature-line"></span>
+          <span id="senderLine">来自一份小小的祝福</span>
+        </div>
+      </section>
+
+      <section class="actions-section" aria-label="贺卡操作">
+        <button class="button button-primary" id="replayButton" type="button">
+          <span aria-hidden="true">✦</span> 再次点亮圣诞树
+        </button>
+        <div class="secondary-actions">
+          <button class="button button-quiet" id="personalizeToggle" type="button" aria-expanded="false" aria-controls="personalizePanel">
+            <span aria-hidden="true">✎</span> 写下专属祝福
+          </button>
+          <button class="button button-quiet" id="shareButton" type="button">
+            <span aria-hidden="true">↗</span> 分享这份祝福
+          </button>
+        </div>
+
+        <form class="personalize-panel" id="personalizePanel" hidden>
+          <div class="form-heading">
+            <div>
+              <p class="mini-label">MAKE IT PERSONAL</p>
+              <h3>写一份专属祝福</h3>
+            </div>
+            <button class="close-form" id="closePersonalize" type="button" aria-label="关闭编辑面板">×</button>
+          </div>
+          <label class="field">
+            <span>送给谁</span>
+            <input id="recipientInput" name="recipient" type="text" maxlength="30" placeholder="例如：亲爱的家人">
+          </label>
+          <label class="field">
+            <span>祝福语</span>
+            <textarea id="messageInput" name="message" rows="4" maxlength="160" placeholder="写下你想说的话（最多 160 字）"></textarea>
+            <small class="field-hint"><span id="charCount">0</span>/160</small>
+          </label>
+          <label class="field">
+            <span>来自</span>
+            <input id="senderInput" name="sender" type="text" maxlength="30" placeholder="例如：小明">
+          </label>
+          <button class="button button-primary form-submit" type="submit">生成专属祝福链接</button>
+          <p class="form-note" id="formStatus" role="status" aria-live="polite">生成后可复制或分享链接。祝福内容会保存在链接参数中，不会上传到服务器。</p>
+        </form>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-emblem" aria-hidden="true">✦</div>
+      <p>一触即达 · 无需下载 App</p>
+      <small>MADE WITH WARM WISHES · 2027</small>
+    </footer>
+  </div>
+</body>
+</html>
