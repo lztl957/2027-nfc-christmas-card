@@ -49,140 +49,15 @@
 
         <div class="tree-stage">
           <div class="tree-halo" aria-hidden="true"></div>
-          <svg id="christmasTree" class="christmas-tree" viewBox="0 0 440 520" role="img" aria-labelledby="treeTitle treeDesc">
-            <title id="treeTitle">2027 金色灯光圣诞树</title>
-            <desc id="treeDesc">一棵深绿色圣诞树，装饰金色星星、彩灯和金色彩带。</desc>
-            <defs>
-              <linearGradient id="treeFill" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#2fae76"/>
-                <stop offset=".55" stop-color="#167f56"/>
-                <stop offset="1" stop-color="#0b4f38"/>
-              </linearGradient>
-              <linearGradient id="goldFill" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#fff0a9"/>
-                <stop offset=".45" stop-color="#f6cc63"/>
-                <stop offset="1" stop-color="#bd8128"/>
-              </linearGradient>
-              <filter id="softGlow" x="-100%" y="-100%" width="300%" height="300%">
-                <feGaussianBlur stdDeviation="5" result="blur"/>
-                <feMerge>
-                  <feMergeNode in="blur"/>
-                  <feMergeNode in="SourceGraphic"/>
-                </feMerge>
-              </filter>
-              <filter id="starGlow" x="-100%" y="-100%" width="300%" height="300%">
-                <feGaussianBlur stdDeviation="7" result="blur"/>
-                <feMerge>
-                  <feMergeNode in="blur"/>
-                  <feMergeNode in="SourceGraphic"/>
-                </feMerge>
-              </filter>
-            </defs>
-
-            <!-- Tree trunk -->
-            <path d="M194 423 C198 396 201 377 205 353 L237 353 C240 382 244 402 250 423 Z" fill="#80552b" stroke="#e2b65a" stroke-width="3"/>
-            <path d="M213 386 L230 386 M208 405 L238 405" stroke="#bd8b45" stroke-width="3" stroke-linecap="round" opacity=".65"/>
-
-            <!-- Main evergreen silhouette -->
-            <path d="M220 77
-              C207 99 194 119 174 139
-              C185 146 199 148 211 144
-              C190 165 169 183 139 201
-              C159 210 180 210 199 204
-              C174 228 147 247 111 265
-              C143 276 173 271 201 260
-              C170 291 137 312 88 337
-              C130 350 172 340 207 325
-              C176 361 142 386 91 411
-              C136 426 180 413 218 396
-              C258 415 303 426 349 409
-              C300 384 265 358 235 326
-              C272 342 315 350 354 337
-              C307 311 274 289 240 260
-              C271 273 300 276 331 265
-              C296 247 267 228 242 204
-              C262 211 283 210 302 201
-              C272 183 249 164 229 144
-              C244 148 258 146 269 139
-              C247 119 233 98 220 77 Z"
-              fill="url(#treeFill)" stroke="#d2ecd9" stroke-width="2.2" stroke-linejoin="round"/>
-
-            <!-- Branch strokes -->
-            <g fill="none" stroke="#8fd2a6" stroke-width="3.4" stroke-linecap="round" opacity=".62">
-              <path d="M219 112 C209 135 194 150 174 164"/>
-              <path d="M220 116 C232 139 249 153 267 164"/>
-              <path d="M211 166 C193 188 172 202 145 218"/>
-              <path d="M229 166 C249 190 271 203 296 218"/>
-              <path d="M198 224 C173 251 146 267 115 281"/>
-              <path d="M241 224 C269 250 295 266 326 281"/>
-              <path d="M191 288 C161 318 129 338 94 352"/>
-              <path d="M249 288 C281 315 313 338 350 352"/>
-              <path d="M180 354 C151 378 125 394 97 407"/>
-              <path d="M260 354 C290 379 320 397 346 407"/>
-            </g>
-
-            <!-- Garland -->
-            <g class="garland-lines" fill="none" stroke="url(#goldFill)" stroke-width="7" stroke-linecap="round">
-              <path d="M151 187 C177 215 263 222 293 188"/>
-              <path d="M111 274 C158 320 285 324 330 273"/>
-              <path d="M88 352 C151 410 291 412 351 352"/>
-            </g>
-            <g fill="none" stroke="#fff0b8" stroke-width="1.8" opacity=".8">
-              <path d="M151 183 C177 211 263 218 293 184"/>
-              <path d="M111 270 C158 316 285 320 330 269"/>
-              <path d="M88 348 C151 406 291 408 351 348"/>
-            </g>
-
-            <!-- Top star -->
-            <path class="tree-star" d="M220 18 L231 48 L263 49 L238 68 L247 99 L220 81 L193 99 L202 68 L177 49 L209 48 Z"
-              fill="url(#goldFill)" stroke="#fff0b8" stroke-width="2.2" stroke-linejoin="round" filter="url(#starGlow)"/>
-            <path d="M220 30 L226 51 L248 52 L231 65 L237 86 L220 73 L203 86 L209 65 L192 52 L214 51 Z"
-              fill="#fff0b8" opacity=".38"/>
-
-            <!-- Ornaments -->
-            <g class="ornaments">
-              <g class="ornament ornament-a"><circle cx="170" cy="190" r="10" fill="#e8b64e" stroke="#fff0b8" stroke-width="2"/><circle cx="167" cy="187" r="3" fill="#fff7d9"/></g>
-              <g class="ornament ornament-b"><circle cx="273" cy="198" r="11" fill="#c98e35" stroke="#ffe7a1" stroke-width="2"/><circle cx="270" cy="195" r="3" fill="#fff7d9"/></g>
-              <g class="ornament ornament-c"><circle cx="126" cy="285" r="10" fill="#f2cc67" stroke="#fff0b8" stroke-width="2"/><circle cx="123" cy="282" r="3" fill="#fff7d9"/></g>
-              <g class="ornament ornament-d"><circle cx="310" cy="286" r="10" fill="#c98e35" stroke="#ffe7a1" stroke-width="2"/><circle cx="307" cy="283" r="3" fill="#fff7d9"/></g>
-              <g class="ornament ornament-e"><circle cx="167" cy="350" r="11" fill="#c98e35" stroke="#ffe7a1" stroke-width="2"/><circle cx="164" cy="347" r="3" fill="#fff7d9"/></g>
-              <g class="ornament ornament-f"><circle cx="276" cy="357" r="11" fill="#f2cc67" stroke="#fff0b8" stroke-width="2"/><circle cx="273" cy="354" r="3" fill="#fff7d9"/></g>
-            </g>
-
-            <!-- Small light bulbs along garlands -->
-            <g class="bulbs" filter="url(#softGlow)">
-              <circle class="bulb bulb-1" cx="181" cy="207" r="5.5" fill="#f8d36f"/>
-              <circle class="bulb bulb-2" cx="219" cy="218" r="5.5" fill="#fff0ad"/>
-              <circle class="bulb bulb-3" cx="260" cy="207" r="5.5" fill="#f8d36f"/>
-              <circle class="bulb bulb-4" cx="150" cy="303" r="5.5" fill="#fff0ad"/>
-              <circle class="bulb bulb-5" cx="205" cy="322" r="5.5" fill="#f8d36f"/>
-              <circle class="bulb bulb-6" cx="267" cy="315" r="5.5" fill="#fff0ad"/>
-              <circle class="bulb bulb-7" cx="126" cy="374" r="5.5" fill="#f8d36f"/>
-              <circle class="bulb bulb-8" cx="191" cy="405" r="5.5" fill="#fff0ad"/>
-              <circle class="bulb bulb-9" cx="250" cy="405" r="5.5" fill="#f8d36f"/>
-              <circle class="bulb bulb-10" cx="321" cy="374" r="5.5" fill="#fff0ad"/>
-            </g>
-
-            <!-- Snow at the foot of the tree -->
-            <path d="M74 425 C107 412 133 426 160 420 C186 412 203 425 220 422 C247 416 271 414 295 423 C320 430 341 414 366 426"
-              fill="none" stroke="#f8f2dc" stroke-width="10" stroke-linecap="round"/>
-            <path d="M93 432 C136 439 166 429 204 436 C245 444 293 432 344 437"
-              fill="none" stroke="#d9e6d7" stroke-width="3" stroke-linecap="round" opacity=".8"/>
-
-            <!-- Gifts -->
-            <g class="gifts" stroke="#f7d47b" stroke-width="2.5" stroke-linejoin="round">
-              <g transform="translate(105 420)">
-                <rect x="0" y="8" width="48" height="31" rx="4" fill="#a84d38"/>
-                <path d="M22 8 V39 M0 19 H48" stroke="#f7d47b" stroke-width="4"/>
-                <path d="M24 8 C6 -5 5 -13 15 -14 C25 -15 26 -3 24 8 C28 -4 40 -16 46 -8 C52 0 39 8 24 8" fill="none"/>
-              </g>
-              <g transform="translate(286 423) scale(.88)">
-                <rect x="0" y="8" width="48" height="31" rx="4" fill="#d2a348"/>
-                <path d="M22 8 V39 M0 19 H48" stroke="#fff0b8" stroke-width="4"/>
-                <path d="M24 8 C6 -5 5 -13 15 -14 C25 -15 26 -3 24 8 C28 -4 40 -16 46 -8 C52 0 39 8 24 8" fill="none"/>
-              </g>
-            </g>
-          </svg>
+          <img
+            id="christmasTree"
+            class="christmas-tree christmas-tree-art"
+            src="./assets/christmas-tree.webp"
+            alt="一棵覆着白雪的绿色圣诞树，挂着金色彩带、红金装饰球和暖黄灯串，树顶是金色星星，树下放着礼物盒"
+            width="768"
+            height="1152"
+            decoding="async"
+          />
           <div class="tree-caption">
             <span class="caption-rule"></span>
             <span>MAKE A WISH · SHARE THE JOY</span>
@@ -258,7 +133,6 @@
 
     <footer class="site-footer">
       <div class="footer-emblem" aria-hidden="true">✦</div>
-      <p>一触即达 · 无需下载 App</p>
       <small>MADE WITH WARM WISHES · 2027</small>
     </footer>
   </div>
